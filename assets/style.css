@@ -1,0 +1,366 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ---------- TOKENS ---------- */
+:root {
+  --font-display: 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'Inter', sans-serif;
+}
+
+[data-theme="dark"] {
+  --bg: #0F1420;
+  --surface: #161C2C;
+  --surface-2: #1B2233;
+  --border: #232A3D;
+  --text: #E9EBF2;
+  --text-muted: #9AA4B8;
+  --accent: #4A90E2;
+  --accent-soft: rgba(74, 144, 226, 0.14);
+  --warn: #F2B84B;
+  --warn-soft: rgba(242, 184, 75, 0.14);
+  --danger: #E4572E;
+  --danger-soft: rgba(228, 87, 46, 0.14);
+  --info: #22B8CF;
+  --info-soft: rgba(34, 184, 207, 0.14);
+  --purple: #A885E8;
+  --purple-soft: rgba(168, 133, 232, 0.14);
+  --shadow: 0 8px 24px rgba(0,0,0,0.35);
+
+  /* Tokens internes des composants Dash (dcc.Dropdown etc.) — on les aligne
+     sur notre propre thème pour qu'ils ne gardent pas leur style bleu/blanc
+     par défaut. */
+  --Dash-Fill-Inverse-Strong: #161C2C;
+  --Dash-Fill-Interactive-Strong: #4A90E2;
+  --Dash-Fill-Interactive-Weak: rgba(74, 144, 226, 0.12);
+  --Dash-Fill-Primary-Hover: rgba(74, 144, 226, 0.10);
+  --Dash-Fill-Primary-Active: rgba(74, 144, 226, 0.18);
+  --Dash-Fill-Disabled: rgba(154, 164, 184, 0.14);
+  --Dash-Stroke-Strong: #232A3D;
+  --Dash-Stroke-Weak: rgba(154, 164, 184, 0.25);
+  --Dash-Text-Strong: #E9EBF2;
+  --Dash-Text-Primary: #E9EBF2;
+  --Dash-Text-Weak: #9AA4B8;
+  --Dash-Text-Disabled: rgba(154, 164, 184, 0.5);
+}
+
+[data-theme="light"] {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #F5F6FA;
+  --border: #ECEDF2;
+  --text: #1A2233;
+  --text-muted: #69728A;
+  --accent: #2F6FED;
+  --accent-soft: rgba(47, 111, 237, 0.08);
+  --warn: #B97A1C;
+  --warn-soft: rgba(185, 122, 28, 0.10);
+  --danger: #C23F1D;
+  --danger-soft: rgba(194, 63, 29, 0.10);
+  --info: #1D8A99;
+  --info-soft: rgba(29, 138, 153, 0.10);
+  --purple: #7C5CC4;
+  --purple-soft: rgba(124, 92, 196, 0.10);
+  --shadow: 0 2px 10px rgba(20, 30, 60, 0.05);
+
+  --Dash-Fill-Inverse-Strong: #FFFFFF;
+  --Dash-Fill-Interactive-Strong: #2F6FED;
+  --Dash-Fill-Interactive-Weak: rgba(47, 111, 237, 0.08);
+  --Dash-Fill-Primary-Hover: rgba(47, 111, 237, 0.06);
+  --Dash-Fill-Primary-Active: rgba(47, 111, 237, 0.12);
+  --Dash-Fill-Disabled: rgba(105, 114, 138, 0.10);
+  --Dash-Stroke-Strong: #ECEDF2;
+  --Dash-Stroke-Weak: rgba(105, 114, 138, 0.2);
+  --Dash-Text-Strong: #1A2233;
+  --Dash-Text-Primary: #1A2233;
+  --Dash-Text-Weak: #69728A;
+  --Dash-Text-Disabled: rgba(105, 114, 138, 0.5);
+}
+
+/* Champs (dropdowns, inputs) sur fond blanc pur : on leur donne un fond
+   légèrement teinté pour qu'ils restent visibles, sans changer --surface. */
+[data-theme="light"] .dash-dropdown-wrapper > button,
+[data-theme="light"] input[type="password"],
+[data-theme="light"] input[type="text"],
+[data-theme="light"] textarea,
+[data-theme="light"] select {
+  background: var(--surface-2) !important;
+}
+
+/* La navbar et la sidebar restent TOUJOURS sombres, quel que soit le thème
+   du contenu (clair pour impression / sombre) — comme sur la référence. */
+:root {
+  --nav-bg: #0C1A30;
+  --nav-surface-2: #132544;
+  --nav-border: #1D3358;
+  --nav-text: #E9ECF5;
+  --nav-text-muted: #8892AB;
+  --nav-accent: #4A90E2;
+  --nav-accent-soft: rgba(74, 144, 226, 0.16);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  margin: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* ---------- NAVBAR (toujours sombre) ---------- */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 64px;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  color: var(--nav-text);
+}
+.navbar-brand .dot { color: var(--nav-accent); }
+.navbar-project {
+  color: var(--nav-text-muted);
+  font-size: 13px;
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid var(--nav-border);
+  font-family: var(--font-body);
+}
+.navbar-actions { display: flex; align-items: center; gap: 10px; }
+
+.icon-btn {
+  background: var(--nav-surface-2);
+  border: 1px solid var(--nav-border);
+  color: var(--nav-text);
+  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+}
+.icon-btn:hover { border-color: var(--nav-accent); }
+
+.admin-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--nav-accent-soft);
+  color: var(--nav-accent);
+  border: 1px solid var(--nav-accent);
+}
+
+/* Les contrôles admin vivent DANS la navbar (toujours sombre) : ils doivent
+   utiliser les couleurs --nav-*, jamais les couleurs de thème du contenu,
+   sinon le texte devient illisible en thème clair. */
+.navbar input[type="password"], .navbar input[type="text"] {
+  background: var(--nav-surface-2);
+  border: 1px solid var(--nav-border);
+  color: var(--nav-text);
+}
+.navbar .btn-secondary, .navbar .btn-primary {
+  border-color: var(--nav-border);
+  color: var(--nav-text);
+}
+
+/* ---------- LAYOUT ---------- */
+.app-shell { display: flex; min-height: 100vh; background: var(--bg); }
+
+.sidebar {
+  width: 232px;
+  flex-shrink: 0;
+  background: var(--nav-bg);
+  border-right: 1px solid var(--nav-border);
+  padding: 18px 12px;
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+}
+.sidebar-section-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nav-text-muted);
+  padding: 8px 12px 6px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--nav-text-muted);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+.nav-item:hover { background: var(--nav-surface-2); color: var(--nav-text); }
+.nav-item.active {
+  background: var(--nav-accent-soft);
+  color: var(--nav-accent);
+}
+
+.main-content { flex: 1; padding: 28px 32px; max-width: 1280px; }
+
+/* ---------- KPI CARDS ---------- */
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 18px;
+  box-shadow: var(--shadow);
+}
+.kpi-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.kpi-icon {
+  width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 15px;
+}
+.kpi-icon.c-green { background: var(--accent-soft); color: var(--accent); }
+.kpi-icon.c-amber { background: var(--warn-soft); color: var(--warn); }
+.kpi-icon.c-red { background: var(--danger-soft); color: var(--danger); }
+.kpi-icon.c-blue { background: var(--info-soft); color: var(--info); }
+.kpi-icon.c-purple { background: var(--purple-soft); color: var(--purple); }
+.kpi-card-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+.kpi-value { font-family: var(--font-display); font-size: 23px; font-weight: 700; margin-bottom: 7px; }
+.kpi-delta { font-family: var(--font-mono); font-size: 11px; padding: 4px 10px; border-radius: 999px; display: inline-block; }
+.kpi-delta.ok { background: var(--accent-soft); color: var(--accent); }
+.kpi-delta.warn { background: var(--warn-soft); color: var(--warn); }
+.kpi-delta.danger { background: var(--danger-soft); color: var(--danger); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+.card-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+
+.grid-2 { display: grid; grid-template-columns: 1.1fr 1.6fr; gap: 16px; }
+
+/* ---------- BADGES ---------- */
+.badge { font-family: var(--font-mono); font-size: 11px; padding: 4px 10px; border-radius: 999px; display: inline-block; }
+.badge.ok { background: var(--accent-soft); color: var(--accent); }
+.badge.attention { background: var(--warn-soft); color: var(--warn); }
+.badge.critique { background: var(--danger-soft); color: var(--danger); }
+
+/* ---------- TABLE ---------- */
+table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.data-table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+table.data-table td { padding: 12px; border-bottom: 1px solid var(--border); }
+table.data-table tr:last-child td { border-bottom: none; }
+
+/* ---------- TEXT CONTENT (À propos) ---------- */
+.about-section h4 {
+  font-family: var(--font-display);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+.about-section p, .about-section li { color: var(--text); line-height: 1.6; font-size: 14px; }
+.doc-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+}
+.doc-link:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- FORMS / ADMIN ---------- */
+input[type="password"], input[type="text"], textarea, select {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border);
+  color: var(--text) !important;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  width: 100%;
+}
+textarea::placeholder, input::placeholder { color: var(--text-muted); opacity: 1; }
+
+/* dcc.Dropdown se théme automatiquement via les tokens --Dash-* définis
+   plus haut. On ajoute juste un cadre visuel cohérent avec nos autres champs. */
+.dash-dropdown-wrapper > button {
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  min-height: 40px !important;
+  padding: 0 12px !important;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 9px 15px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.locked-panel {
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  padding: 40px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .grid-2 { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+}
